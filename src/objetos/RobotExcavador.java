@@ -38,7 +38,7 @@ public class RobotExcavador extends Vehiculo {
      * @return void
      */
     public void aumentarCapacidadCarga() {
-        capacidadCarga *= 1.25;
+        capacidadCarga = (int) Math.round(capacidadCarga * 1.25);
     }
 
     /*

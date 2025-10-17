@@ -35,13 +35,13 @@ public class ZonaProfunda extends Zona {
     public void recursoAleatorio(Jugador jugador) {
         double d = super.profundidadNormalizada(jugador.getProfundidadActual());
         double probabilidad = Math.random();
-        int max = (int)(d * getNmin());
+        
+        double valorLoot = super.getNmin() * d; 
+        int cantidadLoot = (int) Math.floor(valorLoot);
+        int cantidad = Math.max(1, cantidadLoot); 
+
         ItemTipo recurso;
         int gastoOxigeno = jugador.getZonaActual().Cexplorar(jugador);
-
-        if (max < 1) {
-            max = 1;
-        }
         
         if (probabilidad <= 0.2) {
             recurso = ItemTipo.PLATA;
@@ -58,9 +58,9 @@ public class ZonaProfunda extends Zona {
         else {
             recurso = ItemTipo.MAGNETITA;
         }
-        jugador.agregarItemInventario(recurso, max);
+        jugador.agregarItemInventario(recurso, cantidad);
         jugador.getTanqueOxigeno().consumirO2(gastoOxigeno);
-        jugador.mensajes = "Sola haz podido encontrar " + max + " de " + recurso + ". Y consumiste " + gastoOxigeno + " segundos de Oxígeno.";
+        jugador.mensajes = "Sola haz podido encontrar " + cantidad + " de " + recurso + ". Y consumiste " + gastoOxigeno + " segundos de Oxígeno.";
     }
 
     /*

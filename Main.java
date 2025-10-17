@@ -19,8 +19,6 @@ public class Main {
             Zonas zonas = new Zonas();
             Jugador jugador = new Jugador(zonas);
 
-            jugador.crearRobotExcabador();
-
             boolean jugando = true;
             while (jugando) {
                 limpiarPantalla();
@@ -32,12 +30,12 @@ public class Main {
                 }
 
                 if (jugador.getTanqueOxigeno().getOxigenoRestante() <= 0) {
-                    //gestionarMuerte(scanner, jugador);
-                    //jugador.mensajes = "Te haz quedado sin Oxígeno. Haz perdido tu inventario.";
+                    gestionarMuerte(scanner, jugador);
+                    jugador.mensajes = "Te haz quedado sin Oxígeno. Haz perdido tu inventario.";
                 }
                 if (jugador.getAccionNaveEstrellada() > 1) {
-                    //gestionarMuerte(scanner, jugador);
-                    //jugador.mensajes = "Haz sucumbido a las altas temperaturas de la Nave Estrellada. Haz perdido tu inventario.";
+                    gestionarMuerte(scanner, jugador);
+                    jugador.mensajes = "Haz sucumbido a las altas temperaturas de la Nave Estrellada. Haz perdido tu inventario.";
                 }
                 jugador.verEstadoJugador();
                 if (jugador.mensajes.length() != 0) {
@@ -195,7 +193,7 @@ public class Main {
                     gestionarMuerte(scanner, jugador);
                     return;
                 }
-                
+
                 jugador.getZonaActual().explorar(jugador);
                 if (jugador.getZonaActual().nombre == "Nave Estrellada" && !jugador.trajeTermico()) {
                     jugador.realizarAccionNaveEstrellada();
@@ -763,9 +761,9 @@ public class Main {
      * @return void
      */
     public static void limpiarPantalla() {
-        for (int i = 0; i < 10; i++) {
-            System.out.println("");
-        }
-        
+        System.out.print("\033[H\033[2J"); 
+        System.out.flush();
+        System.out.println("");
+        System.out.println("");
     }
 }

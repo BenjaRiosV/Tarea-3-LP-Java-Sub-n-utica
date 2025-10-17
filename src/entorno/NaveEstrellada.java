@@ -43,13 +43,13 @@ public class NaveEstrellada extends Zona {
     public void recursoAleatorio(Jugador jugador) {
         double d = super.profundidadNormalizada(jugador.getProfundidadActual());
         double probabilidad = Math.random();
-        int max = (int)(d * getNmin());
+        
+        double valorLoot = super.getNmin() * d; 
+        int cantidadLoot = (int) Math.floor(valorLoot);
+        int cantidad = Math.max(1, cantidadLoot); 
+
         ItemTipo recurso;
 
-        if (max < 1) {
-            max = 1;
-        }
-        
         if (probabilidad <= 0.5) {
             recurso = ItemTipo.CABLES;
         }
@@ -57,8 +57,8 @@ public class NaveEstrellada extends Zona {
             recurso = ItemTipo.PIEZAS_METAL;
         }
 
-        jugador.agregarItemInventario(recurso, max);
-        jugador.mensajes = "Sola haz podido encontrar " + max + " de " + recurso + ".";
+        jugador.agregarItemInventario(recurso, cantidad);
+        jugador.mensajes = "Sola haz podido encontrar " + cantidad + " de " + recurso + ".";
     }
 
     /*
