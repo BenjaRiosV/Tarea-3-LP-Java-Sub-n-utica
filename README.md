@@ -1,18 +1,10 @@
-## Getting Started
+Benjamín Ríos Villarroel
+202473081-9
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+Instrucciones:
+Para compilar el código se debe utilizar el comando "make", y para ejecutarlo se utiliza el comando "make run". El código fue creado en Linux, por lo que se recomienda que sea utilizado en ese sistema. Además asegurarse que la consola sea amplia para que todo se visualice de forma correcta.
 
-## Folder Structure
-
-The workspace contains two folders by default, where:
-
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
-
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
-
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
-
-## Dependency Management
-
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+Comentarios:
+Muerte: Cuando el jugador muere pierde su inventario, y los objetos especiales que poseía se devuelven al mapa.
+Zona Volcánica: El jugador con mejora de tanque y el traje termico puede perder la conciencia tanto al entrar a la zona volcanica, como al explorar y recolectar.
+Robot Excavador: Es manejado remotamente desde la nave exploradora por el jugador, puede recolectar 10 veces más recursos que el jugador.

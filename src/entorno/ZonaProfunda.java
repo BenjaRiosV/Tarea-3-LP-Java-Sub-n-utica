@@ -5,7 +5,7 @@ import objetos.ItemTipo;
 import player.Jugador;
 
 public class ZonaProfunda extends Zona {
-    private int presion = 10;
+    private int presion;
 
     /*
      * Constructor de la Zona Profunda. Inicializa la profundidad (200m - 999m), los recursos
@@ -15,6 +15,7 @@ public class ZonaProfunda extends Zona {
      */
     public ZonaProfunda() { 
         super("Zona Profunda", 200, 999, EnumSet.of(ItemTipo.PLATA, ItemTipo.ORO, ItemTipo.ACERO, ItemTipo.DIAMANTE, ItemTipo.MAGNETITA), 2, 6);
+        presion = 10;
     }
 
     /*
