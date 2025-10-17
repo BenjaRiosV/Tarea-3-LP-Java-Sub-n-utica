@@ -54,10 +54,13 @@ public class Main {
         scanner.close(); 
     }
 
-
-
+    /*
+     * Gestiona el menú de inicio del juego, para iniciar una partida o para terminar el programa
+     * @param Parametro: Scanner.
+     * @return int
+     */
     public static int menuInicio(Scanner scanner) {
-        int jugar = 0; // Para que se ejecute el While.
+        int jugar = 0;
         int vecesIntentadas = 0;
 
         do {
@@ -74,8 +77,11 @@ public class Main {
         return jugar;
     }
 
-
-
+    /*
+     * Se encarga de imprimir el HUD y gestionar las decisiones que tome el jugador dentro de la nave o nadando.
+     * @param Parametros: Scanner, Jugador.
+     * @return void
+     */
     public static void gestorDecision(Scanner scanner, Jugador jugador) {
         int decision = 1;
         int vecesIntentadas = 0;
@@ -139,7 +145,7 @@ public class Main {
                     jugador.mensajes = "Haz salido de la Nave. Las altas temperaturas solo te permiten realizar una acción.";
                     return;
                 }
-                if (jugador.getZonaActual().nombre == "Zona Volcanica" && Math.random() <= 0.25) {
+                if (jugador.getZonaActual().nombre == "Zona Volcanica" && Math.random() <= 0.2) {
                     gestionarMuerte(scanner, jugador);
                     jugador.mensajes = "Al intenar salir de la Nave en la Zona Volcánica haz perdido la conciencia. Haz perdido tu inventario.";
                     return;
@@ -184,6 +190,12 @@ public class Main {
                 }
             }
             if (decision == 3) {
+                if (jugador.getZonaActual().nombre == "Zona Volcanica" && Math.random() <= 0.2) {
+                    jugador.mensajes = "Haz perdido la conciencia. Haz perdido el inventario";
+                    gestionarMuerte(scanner, jugador);
+                    return;
+                }
+                
                 jugador.getZonaActual().explorar(jugador);
                 if (jugador.getZonaActual().nombre == "Nave Estrellada" && !jugador.trajeTermico()) {
                     jugador.realizarAccionNaveEstrellada();
@@ -200,8 +212,11 @@ public class Main {
         }
     }
 
-
-
+    /*
+     * Se encarga de modificar la profundidad de la nave, cambiarlo de zona si es necesario y verificar que efectivamente pueda ingresar a la profundidad indicada.
+     * @param Parametros: Scanner, Jugador.
+     * @return void
+     */
     public static void gestionarCambioProfundidadNave(Scanner scanner, Jugador jugador) {
         int nuevaProfundidad = 0;
 
@@ -234,8 +249,11 @@ public class Main {
         jugador.mensajes = "La Nave se a desplazado a la profundidad de " + nuevaProfundidad + "m y se ha anclado.";
     }
 
-
-
+    /*
+     * Se encarga de modificar la profundidad del jugador, cambiarlo de zona si es necesario y verificar que efectivamente pueda ingresar a la profundidad indicada.
+     * @param Parametros: Scanner, Jugador.
+     * @return void
+     */
     public static void gestionarCambioProfundidadJugador(Scanner scanner, Jugador jugador) {
         int anteriorProfundidad = jugador.getProfundidadActual();
         int nuevaProfundidad = 0;
@@ -279,7 +297,7 @@ public class Main {
         if (jugador.getZonaActual().nombre != "Nave Estrellada") {
             jugador.reiniciarAccionNaveEstrellada();
         }
-        if (zonaInicio.nombre != "Zona Volcanica" && zonaDestino.nombre == "Zona Volcanica" && Math.random() <= 0.25) {
+        if (zonaInicio.nombre != "Zona Volcanica" && zonaDestino.nombre == "Zona Volcanica" && Math.random() <= 0.2) {
             gestionarMuerte(scanner, jugador);
             jugador.mensajes = "Al intenar entrar nadando a la Zona Volcanica haz perdido la conciencia. Haz perdido el inventario";
             return;
@@ -294,7 +312,11 @@ public class Main {
     }
 
 
-
+    /*
+     * Se encarga de imprimir los recursos disponibles en la zona actual del jugador, permite al jugador escoger uno, se agrega a su inventario y se realiza el descuento de oxigeno correspondiente.
+     * @param Parametros: Scanner, Jugador.
+     * @return void
+     */
     public static void gestionarRecolectarRecursos(Scanner scanner, Jugador jugador) {
         limpiarPantalla();
         jugador.verEstadoJugador();
@@ -336,6 +358,11 @@ public class Main {
             if (i == index - 1) {
                 jugador.agregarItemInventario(recurso, n);
                 if (jugador.getZonaActual().nombre != "Nave Estrellada") {
+                    if (jugador.getZonaActual().nombre == "Zona Volcanica" && Math.random() <= 0.2) {
+                        jugador.mensajes = "Haz perdido la conciencia. Haz perdido el inventario";
+                        gestionarMuerte(scanner, jugador);
+                        return;
+                    }
                     int gastoOxigeno;
                     gastoOxigeno = jugador.getZonaActual().Crecolectar(jugador);
                     jugador.getTanqueOxigeno().consumirO2(gastoOxigeno);
@@ -349,8 +376,11 @@ public class Main {
         }
     }
 
-
-
+    /*
+     * Se encarga de permitir que el jugador pueda vaciar su inventario en la bodega de la nave y viseversa y pueda elegir.
+     * @param Parametros: Scanner, Jugador.
+     * @return void
+     */
     public static void gestorInventario(Scanner scanner, Jugador jugador) {
         limpiarPantalla();
         jugador.verEstadoJugador();
@@ -380,8 +410,11 @@ public class Main {
         }
     }
 
-
-
+    /*
+     * Se encarga de imprimir los objetos que se pueden craear, permitiendo que el jugador escoga la opción que desee, la función verifica que se cuenten con los recursos o si es un objeto único, que no se pueda crear de nuevo. Realiza los cambios si se crea algo y se descuentan los items del inventario.
+     * @param Parametros: Scanner, Jugador.
+     * @return void
+     */
     public static void gestionarCrearObjetos(Scanner scanner, Jugador jugador) {
         int decision = 1;
         int vecesIntentadas = 0;
@@ -530,8 +563,11 @@ public class Main {
         jugador.descontarInventario(lista);
     }
 
-
-
+    /*
+     * Es un bucle que mantiene al jugador dentro de Robot Excavador permitiendole moverse de profundidad, excavar recursos y transferir la bodega a la Nave. Y si el Robot supera su capacidad de carga, se encarga de romper el robot y vaciar la bodega.
+     * @param Parametros: Scanner, Jugador.
+     * @return void
+     */
     public static void manejarRobotExcavador(Scanner scanner, Jugador jugador) {
         int decision = 1;
         do {
@@ -615,7 +651,7 @@ public class Main {
                     vecesIntentadas++;
                 } while (!(index > 0 && index < i));
 
-                int n = jugador.getRobotExcavador().getZonaActual().unidadesObtenidas(jugador.getRobotExcavador().getProfundidadActual());
+                int n = jugador.getRobotExcavador().getZonaActual().unidadesObtenidas(jugador.getRobotExcavador().getProfundidadActual()) * 10;
                 i = 0;
                 for (ItemTipo recurso : jugador.getRobotExcavador().getZonaActual().getRecursos()) {
                     if (i == index - 1) {
@@ -640,15 +676,20 @@ public class Main {
         
             if (jugador.getRobotExcavador().getCargaActual() > jugador.getRobotExcavador().getCapacidadCarga()) {
                 jugador.getRobotExcavador().romper();
-                jugador.mensajes = "El Robot Excavador se ha roto por superar la capacidad de carga";
-                decision = 4;
+                jugador.getRobotExcavador().getBodega().clear();
+                jugador.mensajes = "El Robot Excavador se ha roto por superar la capacidad de carga. La bodega se ha perdido.";
+                return;
             }
 
         } while(decision != 4);
     }
 
 
-
+    /*
+     * Se encarga de imprimir el HUD del Robot Excavador
+     * @param Parametro: Jugador.
+     * @return void
+     */
     public static void imprimirInterfazRobot(Jugador jugador) {
         System.out.println("↓ Nave Estrellada                                                                                                                                Lecho Maríno");
         System.out.println("0m     Arrecife    200m                               Zona Profunda                               1000m                Zona Volcánica               1500m");
@@ -676,7 +717,11 @@ public class Main {
         System.out.println("");
     }
 
-
+    /*
+     * Se encarga de limpiar el inventario del jugador al morir, devuelve los objetos especiales al mapa si se encontravan en el inventario del jugador, y reaparece al jugador en la nave.
+     * @param Parametros: Scanner, Jugador.
+     * @return void
+     */
     public static void gestionarMuerte(Scanner scanner, Jugador jugador) {
         for (Item item : jugador.getInventario()) {
             if (item.getTipo() == ItemTipo.PIEZA_TANQUE) {
@@ -699,8 +744,11 @@ public class Main {
         jugador.reiniciarAccionNaveEstrellada();
     }
 
-
-
+    /*
+     * Se encarga que al reparar la Nave Estrellada se imprima un mensaje de victoria.
+     * @param Parametro: Scanner.
+     * @return void
+     */
     public static void imprimirVictoria(Scanner scanner) {
         System.out.println("¡Haz Ganado!");
         System.out.println("Presiona Enter para continuar");
@@ -709,6 +757,11 @@ public class Main {
         limpiarPantalla();
     }
 
+    /*
+     * Imprime un espacio vacío.
+     * @param Parametro: vacío
+     * @return void
+     */
     public static void limpiarPantalla() {
         for (int i = 0; i < 10; i++) {
             System.out.println("");

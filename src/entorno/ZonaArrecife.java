@@ -7,11 +7,23 @@ import player.Jugador;
 public class ZonaArrecife extends Zona {
     private int piezasTanque;
 
+    /*
+     * Constructor de la Zona Arrecife. Inicializa la profundidad (0m - 199m), los recursos
+     * disponibles y el stock de Piezas de Tanque (3).
+     * @param Parametro: vacío
+     * @return void
+     */
     public ZonaArrecife() { 
         super("Zona Arrecife", 0, 199, EnumSet.of(ItemTipo.CUARZO, ItemTipo.SILICIO, ItemTipo.COBRE), 1, 3);
         piezasTanque = 3;
     }
 
+    /*
+     * Se encarga de la lógica principal de exploración de la zona. 
+     * Tiene un 30% de probabilidad de encontrar una PIEZA_TANQUE (si quedan en stock).
+     * @param Parametro: Jugador
+     * @return void
+     */
     public void explorar(Jugador jugador) {
         if (quedanPiezasTanque() && Math.random() <= 0.30) {
             piezaTanqueEncontrada();
@@ -24,6 +36,12 @@ public class ZonaArrecife extends Zona {
         recursoAleatorio(jugador);
     }
 
+    /*
+     * Se encarga de la lógica de obtención de un recurso aleatorio disponible en la zona (CUARZO, SILICIO o COBRE),
+     * cuando la exploración no resulta en una PIEZA_TANQUE. Aplica el consumo de O2.
+     * @param Parametro: Jugador
+     * @return void
+     */
     public void recursoAleatorio(Jugador jugador) {
         double d = super.profundidadNormalizada(jugador.getProfundidadActual());
         double probabilidad = Math.random();
@@ -49,18 +67,38 @@ public class ZonaArrecife extends Zona {
         jugador.mensajes = "Sola haz podido encontrar " + max + " de " + recurso + ". Y consumiste " + gastoOxigeno + " segundos de Oxígeno.";
     }
 
+    /*
+     * Se encarga de entregar un booleano que representa si quedan Piezas de Tanque en stock en la zona.
+     * @param Parametro: vacío
+     * @return boolean
+     */
     public boolean quedanPiezasTanque() {
         return piezasTanque > 0;
     }
 
+    /*
+     * Se encarga de disminuir en 1 el stock de Piezas de Tanque disponibles en la zona.
+     * @param Parametro: vacío
+     * @return void
+     */
     public void piezaTanqueEncontrada() {
         piezasTanque--;
     }
 
+    /*
+     * Se encarga de reponer el stock de Piezas de Tanque. Se usa al morir, si el jugador pierde las piezas.
+     * @param Parametro: int
+     * @return void
+     */
     public void reponerPiezasTanque(int cantidad) {
         piezasTanque += cantidad;
     }
 
+    /*
+     * Se encarga de calcular el coste de presión por estar en esta zona. Siempre retorna 0.
+     * @param Parametro: Jugador
+     * @return double
+     */
     public double presion(Jugador jugador) {
         return 0;
     }

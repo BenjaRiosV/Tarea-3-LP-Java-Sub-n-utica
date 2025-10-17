@@ -7,11 +7,21 @@ import player.Jugador;
 public class ZonaVolcanica extends Zona {
     private boolean planoEncontrado;
 
+    /*
+     * Constructor de la Zona Volcánica. Inicializa la profundidad, los recursos disponibles y la bandera del PLANO_NAVE.
+     * @param Parametro: vacío
+     * @return void
+     */
     public ZonaVolcanica() { 
         super("Zona Volcanica", 1000, 1500, EnumSet.of(ItemTipo.TITANIO, ItemTipo.SULFURO, ItemTipo.URANIO), 3, 8);
         planoEncontrado = false;
     } 
 
+    /*
+     * Se encarga de la lógica de exploración de la zona. Tiene un 15% de probabilidad de encontrar el PLANO_NAVE (si no ha sido encontrado antes).
+     * @param Parametro: Jugador
+     * @return void
+     */
     public void explorar(Jugador jugador) {
         if (!planoEncontrado && Math.random() <= 0.15) {
             planoEncontrado = true;
@@ -25,6 +35,11 @@ public class ZonaVolcanica extends Zona {
         recursoAleatorio(jugador);
     }
 
+    /*
+     * Se encarga de la lógica de obtención de un recurso aleatorio disponible en la zona, cuando la exploración no resulta en un ítem de progresión. Aplica el consumo de O2.
+     * @param Parametro: Jugador
+     * @return void
+     */
     public void recursoAleatorio(Jugador jugador) {
         double d = super.profundidadNormalizada(jugador.getProfundidadActual());
         double probabilidad = Math.random();
@@ -50,18 +65,38 @@ public class ZonaVolcanica extends Zona {
         jugador.mensajes = "Sola haz podido encontrar " + max + " de " + recurso + ". Y consumiste " + gastoOxigeno + " segundos de Oxígeno.";
     }
 
+    /*
+     * Se encarga de entregar un booleano que representa si el PLANO_NAVE ha sido encontrado en esta zona.
+     * @param Parametro: vacío
+     * @return boolean
+     */
     public boolean planoEncontrado() {
         return planoEncontrado;
     }
 
+    /*
+     * Se encarga de modificar el atributo "planoEncontrado" a true.
+     * @param Parametro: vacío
+     * @return void
+     */
     public void setPlanoEncontrado() {
         planoEncontrado = true;
     }
 
+    /*
+     * Se encarga de modificar el atributo "planoEncontrado" a false (se pierden los planos).
+     * @param Parametro: vacío
+     * @return void
+     */
     public void perderPlanos() {
         planoEncontrado = false;
     }
 
+    /*
+     * Se encarga de calcular el coste de presión por estar en esta zona. Retorna infinito si el jugador no tiene la Mejora de Tanque.
+     * @param Parametro: Jugador
+     * @return double
+     */
     public double presion(Jugador jugador) {
         if (jugador.mejoraTanque()) {
             return 0;

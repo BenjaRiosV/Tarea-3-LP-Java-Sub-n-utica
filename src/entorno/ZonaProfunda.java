@@ -7,14 +7,31 @@ import player.Jugador;
 public class ZonaProfunda extends Zona {
     private int presion = 10;
 
+    /*
+     * Constructor de la Zona Profunda. Inicializa la profundidad (200m - 999m), los recursos
+     * disponibles y la presión base (10).
+     * @param Parametro: vacío
+     * @return void
+     */
     public ZonaProfunda() { 
         super("Zona Profunda", 200, 999, EnumSet.of(ItemTipo.PLATA, ItemTipo.ORO, ItemTipo.ACERO, ItemTipo.DIAMANTE, ItemTipo.MAGNETITA), 2, 6);
     }
 
+    /*
+     * Se encarga de la lógica de exploración de la zona, que por defecto es encontrar un recurso aleatorio.
+     * @param Parametro: Jugador
+     * @return void
+     */
     public void explorar(Jugador jugador) {
         recursoAleatorio(jugador);
     }
 
+    /*
+     * Se encarga de la lógica de obtención de un recurso aleatorio disponible en la zona.
+     * La probabilidad está distribuida uniformemente entre los 5 recursos disponibles. Aplica el consumo de O2.
+     * @param Parametro: Jugador
+     * @return void
+     */
     public void recursoAleatorio(Jugador jugador) {
         double d = super.profundidadNormalizada(jugador.getProfundidadActual());
         double probabilidad = Math.random();
@@ -46,10 +63,21 @@ public class ZonaProfunda extends Zona {
         jugador.mensajes = "Sola haz podido encontrar " + max + " de " + recurso + ". Y consumiste " + gastoOxigeno + " segundos de Oxígeno.";
     }
 
+    /*
+     * Se encarga de entregar la presión base de la zona.
+     * @param Parametro: vacío
+     * @return int
+     */
     public int getPresion() {
         return presion;
     }
 
+    /*
+     * Se encarga de calcular el coste de presión por estar en esta zona. Retorna 0 si el jugador tiene la Mejora de Tanque.
+     * Si no tiene la mejora, aplica la fórmula: presion + 6*d.
+     * @param Parametro: Jugador
+     * @return double
+     */
     public double presion(Jugador jugador) {
         if (jugador.mejoraTanque()) {
             return 0;
